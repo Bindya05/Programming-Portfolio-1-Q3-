@@ -78,9 +78,15 @@ def distribution_page_rank(graph, args):
     This function estimates the Page Rank by iteratively calculating
     the probability that a random walker is currently on any node.
     """
-    node_prob = {node: 1 / len(graph) for node in graph}
+    node_probability = {node: 1 / len(graph) for node in graph}
     for i in range(args.repeats):
-        pass
+        probibility = {node: 0 for node in graph}
+        for node in graph:
+            p = node_probability[node] / len(graph[node])
+            for value in graph[node]:
+                probibility[value] += p
+        node_probability = probibility
+    return node_probability
 
 
 parser = argparse.ArgumentParser(description="Estimates page ranks from link information")
@@ -93,11 +99,12 @@ parser.add_argument('-s', '--steps', type=int, default=100, help="number of step
 parser.add_argument('-n', '--number', type=int, default=20, help="number of results shown")
 
 if __name__ == '__main__':
+
     args = parser.parse_args()
     algorithm = distribution_page_rank if args.method == 'distribution' else stochastic_page_rank
 
     graph = load_graph(args)
-
+    print(graph)
     print_stats(graph)
 
     start = time.time()
