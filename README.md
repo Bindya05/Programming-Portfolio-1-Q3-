@@ -39,4 +39,6 @@ meaning the execution time is reduced, this would affect the Big O notation of t
 efficient.
 
 Other techniques i could have used but was un able to initialise would be using things like built-in functions for the
-graph in order to reduce the amount of loops required therefore drastically reducing the Big O notation of the algorithm
+graph in order to reduce the amount of loops required therefore drastically reducing the Big O notation of the
+algorithm. I found it difficult to try and implement code optimisation techniques because of the way i set up my code 
+to read from a dictionary instead of a library with built-in functions
