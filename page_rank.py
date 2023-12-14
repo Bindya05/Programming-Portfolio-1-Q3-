@@ -15,10 +15,15 @@ def load_graph(args):
     A dict mapling a URL (str) to a list of target URLs (str).
     """
     # Iterate through the file line by line
+    graph = {}
     for line in args.datafile:
         # And split each line into two URLs
         node, target = line.split()
-        raise RuntimeError("This function is not implemented yet.")
+        if node not in graph:
+            graph[node] = [target]
+        else:
+            graph[node].extend([target])
+    return graph
 
 
 def print_stats(graph):
@@ -67,7 +72,6 @@ parser.add_argument('-m', '--method', choices=('stochastic', 'distribution'), de
 parser.add_argument('-r', '--repeats', type=int, default=1_000_000, help="number of repetitions")
 parser.add_argument('-s', '--steps', type=int, default=100, help="number of steps a walker takes")
 parser.add_argument('-n', '--number', type=int, default=20, help="number of results shown")
-
 
 if __name__ == '__main__':
     args = parser.parse_args()
