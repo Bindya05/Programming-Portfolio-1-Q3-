@@ -2,6 +2,7 @@ import sys
 import os
 import time
 import argparse
+import random
 from progress import Progress
 
 
@@ -49,7 +50,19 @@ def stochastic_page_rank(graph, args):
     a random walk that starts on a random node will after n_steps end
     on each node of the given graph.
     """
-    raise RuntimeError("This function is not implemented yet.")
+    hit_count = {node: 0 for node in graph}
+
+    current_node = random.choice(list(graph.keys()))
+    hit_count[current_node] += 1
+
+    for i in range(args.repeats):
+        if not graph[current_node]:
+            current_node = random.choice(list(graph.keys()))
+        else:
+            current_node = random.choice(graph[current_node])
+        hit_count[current_node] += 1
+
+    return hit_count
 
 
 def distribution_page_rank(graph, args):
@@ -92,5 +105,5 @@ if __name__ == '__main__':
 
     top = sorted(ranking.items(), key=lambda item: item[1], reverse=True)
     sys.stderr.write(f"Top {args.number} pages:\n")
-    print('\n'.join(f'{100*v:.2f}\t{k}' for k,v in top[:args.number]))
+    print('\n'.join(f'{100 * v:.2f}\t{k}' for k,v in top[:args.number]))
     sys.stderr.write(f"Calculation took {time:.2f} seconds.\n")
