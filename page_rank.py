@@ -27,8 +27,12 @@ def load_graph(args):
 
 
 def print_stats(graph):
-        """Print number of nodes and edges in the given graph"""
-        raise RuntimeError("This function is not implemented yet.")
+    """Print number of nodes and edges in the given graph"""
+    count_nodes = len(graph)
+    count_edges = sum(len(URLs) for URLs in graph.values())
+    count_edges = count_edges // 2
+    print(f"Number of nodes in the graph: {count_nodes}")
+    print(f"Number of edges in the graph: {count_edges}")
 
 
 def stochastic_page_rank(graph, args):
